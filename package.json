@@ -16,7 +16,9 @@
     "seed": "tsx server/db/seed.ts",
     "reset-db": "rm -f data/bertumbuh.sqlite data/bertumbuh.sqlite-shm data/bertumbuh.sqlite-wal && npm run migrate && npm run seed",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.worker.json",
+    "cf:dev": "npm run build:client && wrangler dev",
+    "cf:deploy": "npm run build:client && wrangler deploy"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -25,6 +27,7 @@
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
+    "hono": "^5.0.6",
     "lucide-react": "^0.475.0",
     "multer": "^1.4.5-lts.1",
     "qrcode": "^1.5.4",
@@ -34,6 +37,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/better-sqlite3": "^7.6.12",
     "@types/cookie-parser": "^1.4.8",
@@ -50,11 +54,13 @@
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
-    "vitest": "^3.0.5"
+    "vitest": "^3.0.5",
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "better-sqlite3@11.10.0": true,
     "esbuild@0.28.2": true,
-    "esbuild@0.25.12": true
+    "esbuild@0.25.12": true,
+    "workerd@1.20261217.1": true
   }
 }

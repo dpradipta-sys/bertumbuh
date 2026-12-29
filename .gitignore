@@ -7,7 +7,6 @@ data/*.sqlite-wal
 storage/private/*
 !storage/private/.gitkeep
 .env
-.env.nas
-nas-data/
-backups/
+.dev.vars
+.wrangler/
 *.log

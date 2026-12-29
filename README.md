@@ -105,14 +105,22 @@ Repositori ini sudah dilengkapi `Dockerfile`, `render.yaml`, dan `railway.json` 
    - `AUTO_SEED_DEMO=true` (ubah ke `false` setelah siap memakai data gereja asli)
 4. Buka **Settings → Networking → Generate Domain** untuk mendapatkan URL publik HTTPS.
 
-### Opsi C — NAS Kantor Gereja + Cloudflare Tunnel (Data 100% di Gereja)
-Gunakan **`docker-compose.nas.yml`** dan **`.env.nas.example`** untuk menjalankan Bertumbuh di Docker NAS (Synology/QNAP/TrueNAS) dan membukanya lewat HTTPS aman menggunakan **Cloudflare Tunnel** tanpa membuka port router.
+### Opsi C — Cloudflare Workers + D1 (Pratinjau Penuh di Cloudflare Gratis)
+Repositori ini menyertakan backend **Cloudflare Workers** (`worker/` dengan Hono + **D1 SQLite** + **Static Assets**) sehingga seluruh alur **Bertumbuh** berjalan penuh di Cloudflare (`*.workers.dev`) tanpa NAS atau server luar:
 
-Lihat panduan lengkap langkah demi langkah (termasuk backup harian SQLite aman untuk WAL): [docs/DEPLOY_NAS_CLOUDFLARE.md](docs/DEPLOY_NAS_CLOUDFLARE.md).
+1. Buka **Cloudflare Dashboard → Storage & Databases → D1 SQL Database → Create database**, beri nama **`bertumbuh-db`**, lalu salin **Database ID**.
+2. Ganti `database_id` di `wrangler.jsonc` dengan Database ID Anda (commit & push ke GitHub).
+3. Di **Cloudflare Dashboard → Workers & Pages → Create → Import a repository**, pilih **`dpradipta-sys/bertumbuh`**:
+   - **Build command:** `npm run build:client`
+   - **Deploy command:** `npx wrangler deploy`
+4. Selesai! Pada akses pertama, tabel D1 dan **data demo sintetis** otomatis dibuat (`AUTO_SEED_DEMO=true`). Seluruh akun demo memakai kata sandi **`Bertumbuh2026!`**.
+5. Untuk uji lokal dengan Wrangler: `npm run cf:dev`.
+
+> **Catatan:** Untuk pemakaian gereja sungguhan, ubah `AUTO_SEED_DEMO` menjadi `false`, ganti/hapus akun demo, dan pertimbangkan binding **Cloudflare R2** bila ingin mengaktifkan unggahan foto anak privat di Cloudflare Workers.
 
 ### Catatan Umum Produksi
-- Selalu gunakan HTTPS (Cloudflare Tunnel/Nginx/Caddy/Render/Railway/Fly.io).
-- Untuk skala besar multi-instance, lapisan query di `server/db/` dapat dimigrasikan ke PostgreSQL.
+- Selalu gunakan HTTPS (Cloudflare/Render/Railway/Fly.io).
+- Untuk skala besar multi-instance di Node.js, lapisan query di `server/db/` dapat dimigrasikan ke PostgreSQL.
 
 ## Keterbatasan Versi Awal
 

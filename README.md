@@ -105,8 +105,13 @@ Repositori ini sudah dilengkapi `Dockerfile`, `render.yaml`, dan `railway.json` 
    - `AUTO_SEED_DEMO=true` (ubah ke `false` setelah siap memakai data gereja asli)
 4. Buka **Settings → Networking → Generate Domain** untuk mendapatkan URL publik HTTPS.
 
+### Opsi C — NAS Kantor Gereja + Cloudflare Tunnel (Data 100% di Gereja)
+Gunakan **`docker-compose.nas.yml`** dan **`.env.nas.example`** untuk menjalankan Bertumbuh di Docker NAS (Synology/QNAP/TrueNAS) dan membukanya lewat HTTPS aman menggunakan **Cloudflare Tunnel** tanpa membuka port router.
+
+Lihat panduan lengkap langkah demi langkah (termasuk backup harian SQLite aman untuk WAL): [docs/DEPLOY_NAS_CLOUDFLARE.md](docs/DEPLOY_NAS_CLOUDFLARE.md).
+
 ### Catatan Umum Produksi
-- Selalu gunakan HTTPS (Nginx/Caddy/Render/Railway/Fly.io).
+- Selalu gunakan HTTPS (Cloudflare Tunnel/Nginx/Caddy/Render/Railway/Fly.io).
 - Untuk skala besar multi-instance, lapisan query di `server/db/` dapat dimigrasikan ke PostgreSQL.
 
 ## Keterbatasan Versi Awal

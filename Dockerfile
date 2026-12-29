@@ -35,8 +35,9 @@ RUN npm ci --omit=dev && apt-get purge -y --auto-remove python3 make g++ && rm -
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/dist-server ./dist-server
 COPY --from=build /app/server/db/migrations ./dist-server/db/migrations
+COPY scripts ./scripts
 
-RUN mkdir -p /app/data /app/storage/private
+RUN mkdir -p /app/data /app/storage/private /app/backups
 
 EXPOSE 4000
 

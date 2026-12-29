@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: bertumbuh
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: APP_TIMEZONE
+        value: Asia/Jakarta
+      - key: DATABASE_PATH
+        value: /app/data/bertumbuh.sqlite
+      - key: PRIVATE_UPLOAD_DIR
+        value: /app/storage/private
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: AUTO_SEED_DEMO
+        value: "true"

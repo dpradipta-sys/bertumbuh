@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-server
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+storage/private/*
+.git
+.env
+tests
+*.log
